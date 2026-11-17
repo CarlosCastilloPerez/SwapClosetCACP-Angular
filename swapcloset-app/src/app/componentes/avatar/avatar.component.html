@@ -1,0 +1,9 @@
+<div class="avatar" [class.con-borde]="borde()"
+     [style.width.px]="tamano()" [style.height.px]="tamano()"
+     [style.font-size.px]="tamano() * 0.4" [style.background]="color()">
+  @if (perfil()?.foto; as foto) {
+    <img [src]="foto" [alt]="perfil()?.nombre" />
+  } @else {
+    <span aria-hidden="true">{{ iniciales() }}</span>
+  }
+</div>

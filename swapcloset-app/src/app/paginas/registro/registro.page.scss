@@ -1,0 +1,27 @@
+.pantalla { padding: 0 24px calc(24px + var(--ion-safe-area-bottom, 0px)); }
+
+h1 { margin: 4px 0 20px; font-size: 30px; }
+
+small { font-weight: 400; color: var(--ion-color-medium); }
+
+ion-datetime-button {
+  justify-content: flex-start;
+  min-height: 56px;
+}
+ion-datetime-button::part(native) {
+  background: var(--app-superficie);
+  border: 1px solid var(--app-borde);
+  border-radius: var(--app-radio-campo);
+  padding: 16px 14px;
+  margin: 0;
+  width: 100%;
+  text-align: left;
+}
+
+.estilos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+ion-button { margin-top: 18px; }

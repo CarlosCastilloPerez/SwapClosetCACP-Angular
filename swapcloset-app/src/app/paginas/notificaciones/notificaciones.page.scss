@@ -1,0 +1,24 @@
+ion-segment { margin: 0 16px 8px; width: auto; }
+
+.titulo-grupo { margin: 18px 20px 0; }
+
+.icono {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  margin-inline-end: 12px;
+}
+.icono.solicitud  { color: var(--ion-color-primary);       background: rgba(var(--ion-color-primary-rgb), .12); }
+.icono.mensaje    { color: var(--ion-color-tertiary);      background: rgba(var(--ion-color-tertiary-rgb), .12); }
+.icono.valoracion { color: var(--ion-color-warning-shade); background: rgba(var(--ion-color-warning-rgb), .18); }
+.icono.sistema    { color: var(--ion-color-medium);        background: rgba(var(--ion-color-medium-rgb), .12); }
+
+h3 { font-size: 15px !important; font-weight: 500 !important; }
+h3.sin-leer { font-weight: 700 !important; }
+
+ion-note { font-size: 12px; }
+
+.punto { width: 9px; height: 9px; border-radius: 50%; background: var(--ion-color-danger); }

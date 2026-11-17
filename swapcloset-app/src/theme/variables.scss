@@ -1,0 +1,111 @@
+/* ═══════════════════════════════════════════════════════════
+   SwapCloset · Paleta y tipografía
+   Sacada del Figma: verde menta como protagonista, fondo crema
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Tipografía ─────────────────────────────── */
+  --ion-font-family: 'DM Sans', system-ui, sans-serif;          /* textos */
+  --app-fuente-titulos: 'Outfit', var(--ion-font-family);        /* títulos y marca */
+
+  /* ── Fondo y texto ──────────────────────────── */
+  --ion-background-color: #f8f7f3;                               /* crema muy suave */
+  --ion-background-color-rgb: 248, 247, 243;
+  --ion-text-color: #1f2a37;                                     /* casi negro azulado */
+  --ion-text-color-rgb: 31, 42, 55;
+
+  /* ── Colores con nombre ─────────────────────── */
+  --ion-color-primary: #14b8a6;                                  /* Menta SwapCloset */
+  --ion-color-primary-rgb: 20, 184, 166;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #12a292;
+  --ion-color-primary-tint: #2cbfaf;
+
+  --ion-color-secondary: #0f766e;                                /* Menta oscuro (textos sobre menta claro) */
+  --ion-color-secondary-rgb: 15, 118, 110;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #0d6861;
+  --ion-color-secondary-tint: #27847c;
+
+  --ion-color-tertiary: #db2777;                                 /* Rosa «Préstamo» */
+  --ion-color-tertiary-rgb: 219, 39, 119;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #c12269;
+  --ion-color-tertiary-tint: #df3d85;
+
+  --ion-color-success: #22c55e;                                  /* botón «Aceptar» */
+  --ion-color-success-rgb: 34, 197, 94;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #1ead53;
+  --ion-color-success-tint: #38cb6e;
+
+  --ion-color-warning: #eab308;                                  /* chip «Vintage», estrellas */
+  --ion-color-warning-rgb: 234, 179, 8;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #ce9e07;
+  --ion-color-warning-tint: #ecbb21;
+
+  --ion-color-danger: #ef4444;                                   /* corazón, punto de no leído, «Rechazar» */
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d23c3c;
+  --ion-color-danger-tint: #f15757;
+
+  --ion-color-medium: #6b7280;
+  --ion-color-medium-rgb: 107, 114, 128;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #5e6471;
+  --ion-color-medium-tint: #7a808d;
+
+  /* ── Variables propias de SwapCloset ────────── */
+  --app-superficie: #ffffff;                                     /* tarjetas, campos, listas */
+  --app-borde: #ebe8e1;                                          /* líneas finas */
+  --app-radio: 16px;                                             /* redondeo de tarjetas */
+  --app-radio-campo: 12px;                                       /* redondeo de campos */
+  --app-sombra: 0 1px 2px rgba(31, 42, 55, .04), 0 4px 14px rgba(31, 42, 55, .06);
+
+  /* Chips de tipo de oferta (como en el Figma) */
+  --app-intercambio-fondo: #d5f5ef;
+  --app-intercambio-texto: #0f8f80;
+  --app-prestamo-fondo: #fde4ee;
+  --app-prestamo-texto: #d6336c;
+  --app-vintage-fondo: #fdf3c4;
+  --app-vintage-texto: #8a6d00;
+}
+
+/* ── Modo oscuro ──────────────────────────────── */
+.ion-palette-dark {
+  --app-superficie: #1a2028;
+  --app-borde: #27303b;
+  --app-sombra: none;
+
+  --ion-color-primary: #2dd4bf;
+  --ion-color-primary-rgb: 45, 212, 191;
+  --ion-color-primary-contrast: #0b1215;
+  --ion-color-primary-contrast-rgb: 11, 18, 21;
+  --ion-color-primary-shade: #28baa8;
+  --ion-color-primary-tint: #42d8c5;
+
+  --app-intercambio-fondo: rgba(45, 212, 191, .16);
+  --app-intercambio-texto: #5eead4;
+  --app-prestamo-fondo: rgba(244, 114, 182, .16);
+  --app-prestamo-texto: #f9a8d4;
+  --app-vintage-fondo: rgba(234, 179, 8, .18);
+  --app-vintage-texto: #fde047;
+}
+
+/* Ionic pone el fondo oscuro sobre <body>: lo sobrescribimos con la misma precisión */
+.ion-palette-dark.ios body {
+  --ion-background-color: #11161c;
+  --ion-background-color-rgb: 17, 22, 28;
+  --ion-text-color: #e8ecef;
+  --ion-text-color-rgb: 232, 236, 239;
+  --ion-item-background: #1a2028;
+}

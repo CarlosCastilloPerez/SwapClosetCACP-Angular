@@ -1,0 +1,15 @@
+# Dependencias y compilados
+/node_modules
+/www
+/dist
+/out-tsc
+/.angular
+/android/app/build
+
+# Editores
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db

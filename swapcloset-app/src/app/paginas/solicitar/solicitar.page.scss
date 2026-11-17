@@ -1,0 +1,81 @@
+.contenido { padding: 0 16px calc(24px + var(--ion-safe-area-bottom, 0px)); }
+
+.titulo { margin: 0 0 14px; font-size: 24px; }
+
+.resumen {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  margin-bottom: 16px;
+  border-radius: var(--app-radio);
+  background: var(--app-superficie);
+  box-shadow: 0 0 0 1px var(--app-borde);
+
+  img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; }
+  div { display: flex; flex-direction: column; gap: 2px; }
+  span { font-size: 13px; color: var(--ion-color-medium); }
+}
+
+ion-segment { margin-bottom: 8px; }
+app-chip-oferta { margin: 2px 0 8px; }
+
+.mis-prendas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.opcion {
+  position: relative;
+  padding: 0 0 8px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--app-superficie);
+  box-shadow: 0 0 0 1px var(--app-borde);
+  color: var(--ion-text-color);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+
+  img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; margin-bottom: 6px; }
+  span { display: block; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+.opcion.elegida { border-color: var(--ion-color-primary); }
+
+.marca-elegida {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 22px;
+  color: var(--ion-color-primary);
+  background: #fff;
+  border-radius: 50%;
+}
+
+.enlace {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  text-decoration: none;
+}
+
+ion-datetime-button { justify-content: flex-start; }
+ion-datetime-button::part(native) {
+  background: var(--app-superficie);
+  border: 1px solid var(--app-borde);
+  border-radius: var(--app-radio-campo);
+  padding: 14px;
+  margin: 0;
+  width: 100%;
+}
+
+.error { margin: -6px 2px 12px; font-size: 13px; color: var(--ion-color-danger); }
+
+ion-button { margin-top: 8px; }

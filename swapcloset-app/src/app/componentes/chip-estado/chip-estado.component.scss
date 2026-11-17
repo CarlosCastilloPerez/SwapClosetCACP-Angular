@@ -1,0 +1,14 @@
+:host { display: inline-block; }
+
+.estado {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pendiente  { background: rgba(var(--ion-color-warning-rgb), .18); color: var(--ion-color-warning-shade); }
+.aceptada   { background: rgba(var(--ion-color-success-rgb), .15); color: var(--ion-color-success-shade); }
+.rechazada  { background: rgba(var(--ion-color-danger-rgb), .12);  color: var(--ion-color-danger); }
+.cancelada  { background: rgba(var(--ion-color-medium-rgb), .15);  color: var(--ion-color-medium); }
+.finalizada { background: rgba(var(--ion-color-primary-rgb), .14); color: var(--ion-color-primary-shade); }

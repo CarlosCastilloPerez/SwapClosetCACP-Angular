@@ -1,0 +1,27 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/inicio"></ion-back-button></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <h1 class="titulo-pagina">Detalles Solicitud</h1>
+
+  <div class="foto">
+    <img [src]="foto()" alt="" />
+    <span class="check"><ion-icon name="checkmark"></ion-icon></span>
+  </div>
+
+  <div class="mensaje">
+    <h2>¡Tu solicitud se ha enviado correctamente!</h2>
+    <p>Te avisaremos cuando el dueño de la prenda responda. Mientras, podéis hablar por el chat.</p>
+    <p class="gracias">¡Muchas gracias!</p>
+  </div>
+
+  <div class="botones">
+    @if (solicitud()) {
+      <ion-button expand="block" [routerLink]="['/app/chat', solicitud()]" routerDirection="root">Ir a la conversación</ion-button>
+    }
+    <ion-button expand="block" fill="clear" routerLink="/app/inicio" routerDirection="root">Seguir explorando</ion-button>
+  </div>
+</ion-content>

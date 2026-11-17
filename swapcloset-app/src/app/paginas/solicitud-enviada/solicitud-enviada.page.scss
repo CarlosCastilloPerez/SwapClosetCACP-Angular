@@ -1,0 +1,35 @@
+.foto {
+  position: relative;
+  height: 38vh;
+  background: var(--app-borde);
+
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+}
+
+.check {
+  position: absolute;
+  left: 50%;
+  bottom: -28px;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  box-shadow: 0 0 0 5px var(--ion-background-color);
+  animation: aparecer .5s .2s ease-out both;
+}
+
+.mensaje {
+  text-align: center;
+  padding: 44px 28px 8px;
+
+  h2 { margin: 0; font-size: 28px; line-height: 1.2; }
+  p { margin: 12px 0 0; color: var(--ion-color-medium); }
+  .gracias { font-family: var(--app-fuente-titulos); font-size: 24px; font-weight: 600; color: var(--ion-text-color); }
+}
+
+.botones { padding: 16px 16px calc(24px + var(--ion-safe-area-bottom, 0px)); }

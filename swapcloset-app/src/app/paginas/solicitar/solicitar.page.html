@@ -1,0 +1,113 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/inicio"></ion-back-button></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (prenda(); as p) {
+    <div class="contenido">
+      <h1 class="titulo">
+        @switch (tipo) {
+          @case ('INTERCAMBIO') { Detalles Intercambio }
+          @case ('PRESTAMO') { Detalles Préstamo }
+        }
+      </h1>
+
+      <!-- Resumen de la prenda que pides -->
+      <div class="resumen">
+        <img [src]="foto()" [alt]="p.titulo" />
+        <div>
+          <strong>{{ p.titulo }}</strong>
+          <span>{{ nombreDueno() }} · Talla {{ p.talla }}</span>
+        </div>
+      </div>
+
+      <!-- Tipo de solicitud: solo se puede elegir si la prenda admite las dos cosas -->
+      @if (p.permiteIntercambio && p.permitePrestamo) {
+        <ion-segment [(ngModel)]="tipo">
+          <ion-segment-button value="INTERCAMBIO"><ion-label>Intercambio</ion-label></ion-segment-button>
+          <ion-segment-button value="PRESTAMO"><ion-label>Préstamo</ion-label></ion-segment-button>
+        </ion-segment>
+      } @else {
+        <app-chip-oferta [tipo]="tipo" />
+      }
+
+      @switch (tipo) {
+        @case ('INTERCAMBIO') {
+          <!-- ── INTERCAMBIO: elige qué prenda tuya ofreces ── -->
+          <p class="titulo-grupo">¿Qué prenda ofreces a cambio?</p>
+          <div class="mis-prendas">
+            @for (mia of misPrendas; track mia.id) {
+              <button type="button" class="opcion" [class.elegida]="prendaOfrecidaId === mia.id"
+                      (click)="prendaOfrecidaId = mia.id" [attr.aria-pressed]="prendaOfrecidaId === mia.id">
+                <img [src]="fotoDe(mia)" [alt]="mia.titulo" />
+                <span>{{ mia.titulo }}</span>
+                @if (prendaOfrecidaId === mia.id) {
+                  <ion-icon name="checkmark-circle" class="marca-elegida"></ion-icon>
+                }
+              </button>
+            } @empty {
+              <app-estado-vacio class="todo-el-ancho" icono="shirt-outline" titulo="Aún no has publicado prendas"
+                                texto="Para intercambiar necesitas ofrecer una prenda tuya." />
+            }
+          </div>
+          <a class="enlace" routerLink="/app/publicar">
+            <ion-icon name="add-circle-outline"></ion-icon> Publicar una prenda nueva para ofrecer
+          </a>
+        }
+
+        @case ('PRESTAMO') {
+          <!-- ── PRÉSTAMO: quién y cuándo ── -->
+          <div class="campo">
+            <label for="sol-nombre">Nombre del solicitante</label>
+            <ion-input id="sol-nombre" aria-label="Nombre del solicitante" mode="md" fill="outline" placeholder="Ej: Pepe Vallejo"
+                       [(ngModel)]="nombreSolicitante"></ion-input>
+          </div>
+
+          <div class="dos-columnas">
+            <div class="campo">
+              <span class="etiqueta">Fecha inicio</span>
+              <ion-datetime-button datetime="fecha-inicio"></ion-datetime-button>
+            </div>
+            <div class="campo">
+              <span class="etiqueta">Fecha fin</span>
+              <ion-datetime-button datetime="fecha-fin"></ion-datetime-button>
+            </div>
+          </div>
+          @if (fechasIncorrectas) {
+            <p class="error">La fecha de fin no puede ser anterior a la de inicio.</p>
+          }
+        }
+      }
+
+      <div class="campo">
+        <label for="sol-mensaje">Mensaje para {{ nombreDueno() }}</label>
+        <ion-textarea id="sol-mensaje" aria-label="Mensaje para el dueño de la prenda" mode="md" fill="outline" [autoGrow]="true" [counter]="true" [maxlength]="1000"
+                      placeholder="Información como la ubicación para la entrega…" [(ngModel)]="mensaje"></ion-textarea>
+      </div>
+
+      <ion-button expand="block" [disabled]="!puedeEnviar" (click)="solicitar()">Solicitar</ion-button>
+    </div>
+
+    <!-- Calendarios (fuera del @switch para que existan siempre) -->
+    <ion-modal [keepContentsMounted]="true">
+      <ng-template>
+        <ion-datetime id="fecha-inicio" presentation="date" locale="es-ES" [firstDayOfWeek]="1" [min]="hoy"
+                      [(ngModel)]="fechaInicio" [showDefaultButtons]="true" doneText="Aceptar" cancelText="Cancelar">
+        </ion-datetime>
+      </ng-template>
+    </ion-modal>
+    <ion-modal [keepContentsMounted]="true">
+      <ng-template>
+        <ion-datetime id="fecha-fin" presentation="date" locale="es-ES" [firstDayOfWeek]="1" [min]="fechaInicio"
+                      [(ngModel)]="fechaFin" [showDefaultButtons]="true" doneText="Aceptar" cancelText="Cancelar">
+        </ion-datetime>
+      </ng-template>
+    </ion-modal>
+  } @else {
+    <app-estado-vacio icono="shirt-outline" titulo="Prenda no encontrada">
+      <ion-button fill="outline" routerLink="/app/inicio" routerDirection="root">Volver al inicio</ion-button>
+    </app-estado-vacio>
+  }
+</ion-content>

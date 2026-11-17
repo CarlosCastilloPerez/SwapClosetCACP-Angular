@@ -1,0 +1,34 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/bienvenida"></ion-back-button></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="pantalla">
+    <h1 class="marca">SwapCloset</h1>
+    <p class="subtitulo">¡Hola de nuevo! Inicia sesión para continuar.</p>
+
+    <div class="campo">
+      <label for="login-usuario">Usuario o correo electrónico</label>
+      <ion-input id="login-usuario" aria-label="Usuario o correo electrónico" mode="md" fill="outline" type="text" autocomplete="username"
+                 [(ngModel)]="username"></ion-input>
+    </div>
+
+    <div class="campo">
+      <label for="login-contrasena">Contraseña</label>
+      <ion-input id="login-contrasena" aria-label="Contraseña" mode="md" fill="outline" type="password" autocomplete="current-password"
+                 [(ngModel)]="contrasena">
+        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
+    </div>
+
+    <a class="olvido">¿Olvidaste tu contraseña?</a>
+
+    <div class="relleno"></div>
+
+    <!-- En la maqueta entra sin comprobar nada. En la Entrega 2: POST /api/v1/auth/login -->
+    <ion-button expand="block" routerLink="/app/inicio" routerDirection="root">Iniciar sesión</ion-button>
+    <p class="registro">¿No tienes cuenta? <a routerLink="/registro">Crear cuenta</a></p>
+  </div>
+</ion-content>

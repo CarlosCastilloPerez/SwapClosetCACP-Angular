@@ -1,0 +1,111 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Publicar prenda</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Publicar prenda</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="contenido">
+    <app-caja-fotos [foto]="foto" (click)="fototecaAbierta = true" />
+
+    <div class="campo">
+      <label for="pub-titulo">Nombre de la prenda</label>
+      <ion-input id="pub-titulo" aria-label="Nombre de la prenda" mode="md" fill="outline" placeholder="Ej: Camisa lino oversize"
+                 [counter]="true" [maxlength]="60" [(ngModel)]="titulo"></ion-input>
+    </div>
+
+    <div class="campo">
+      <label for="pub-marca">Marca</label>
+      <ion-input id="pub-marca" aria-label="Marca" mode="md" fill="outline" placeholder="Ej: Zara" [(ngModel)]="marca"></ion-input>
+    </div>
+
+    <div class="dos-columnas">
+      <div class="campo">
+        <label for="pub-categoria">Categoría</label>
+        <ion-select id="pub-categoria" aria-label="Categoría" mode="md" fill="outline" interface="action-sheet" cancelText="Cancelar"
+                    [(ngModel)]="categoriaId" (ionChange)="talla = tallas.includes(talla) ? talla : tallas[0]">
+          @for (c of categorias; track c.id) {
+            <ion-select-option [value]="c.id">{{ c.nombre }}</ion-select-option>
+          }
+        </ion-select>
+      </div>
+      <div class="campo">
+        <label for="pub-talla">Talla</label>
+        <ion-select id="pub-talla" aria-label="Talla" mode="md" fill="outline" interface="action-sheet" cancelText="Cancelar"
+                    [(ngModel)]="talla">
+          @for (t of tallas; track t) {
+            <ion-select-option [value]="t">{{ t }}</ion-select-option>
+          }
+        </ion-select>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="pub-estado">Estado</label>
+      <ion-select id="pub-estado" aria-label="Estado" mode="md" fill="outline" interface="action-sheet" cancelText="Cancelar"
+                  [(ngModel)]="estado">
+        @for (e of estados; track e.valor) {
+          <ion-select-option [value]="e.valor">{{ e.texto }}</ion-select-option>
+        }
+      </ion-select>
+    </div>
+
+    <div class="campo">
+      <span class="etiqueta">Tipo</span>
+      <ion-segment [(ngModel)]="tipo">
+        <ion-segment-button value="INTERCAMBIO"><ion-label>Intercambio</ion-label></ion-segment-button>
+        <ion-segment-button value="PRESTAMO"><ion-label>Préstamo</ion-label></ion-segment-button>
+        <ion-segment-button value="AMBOS"><ion-label>Ambos</ion-label></ion-segment-button>
+      </ion-segment>
+    </div>
+
+    <div class="campo">
+      <label for="pub-condiciones">Condiciones <small>(opcional)</small></label>
+      <ion-input id="pub-condiciones" aria-label="Condiciones" mode="md" fill="outline"
+                 placeholder="Ej: Se requiere intercambio por otra prenda de la talla M"
+                 [(ngModel)]="condiciones"></ion-input>
+    </div>
+
+    <div class="campo">
+      <label for="pub-descripcion">Descripción</label>
+      <ion-textarea id="pub-descripcion" aria-label="Descripción" mode="md" fill="outline" [autoGrow]="true" [rows]="3"
+                    placeholder="Cuéntanos un poco más sobre la prenda, tacto, cómo talla…"
+                    [(ngModel)]="descripcion"></ion-textarea>
+    </div>
+
+    @if (!puedePublicar) {
+      <p class="ayuda-publicar">Añade una foto y un nombre para poder publicar.</p>
+    }
+    <ion-button expand="block" [disabled]="!puedePublicar" (click)="publicar()">Publicar</ion-button>
+  </div>
+
+  <!-- Ventana «Fototeca» -->
+  <ion-modal [isOpen]="fototecaAbierta" (didDismiss)="fototecaAbierta = false"
+             [initialBreakpoint]="0.75" [breakpoints]="[0, 0.75, 1]">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Fototeca</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="fototecaAbierta = false">Cancelar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <div class="fototeca">
+          @for (url of fototeca; track url) {
+            <button type="button" (click)="elegirFoto(url)" [class.elegida]="url === foto" aria-label="Elegir esta foto">
+              <img [src]="url" alt="" />
+            </button>
+          }
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

@@ -1,0 +1,36 @@
+.contenido { padding: 0 16px calc(24px + var(--ion-safe-area-bottom, 0px)); }
+
+.titulo { margin: 0 0 16px; font-size: 24px; }
+
+.persona {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--app-borde);
+
+  h2 { margin: 0; font-size: 28px; }
+}
+
+.burbuja {
+  display: inline-block;
+  padding: 12px 18px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: var(--app-superficie);
+  box-shadow: 0 0 0 1px var(--app-borde);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.texto-puntuacion {
+  min-height: 20px;
+  margin: 8px 0 18px;
+  font-weight: 700;
+  color: var(--ion-color-warning-shade);
+}
+
+small { font-weight: 400; color: var(--ion-color-medium); }
+
+.aviso { color: var(--ion-color-medium); }

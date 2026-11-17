@@ -1,0 +1,17 @@
+:host { display: inline-block; flex-shrink: 0; }
+
+.avatar {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  font-family: var(--app-fuente-titulos);
+  font-weight: 700;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.con-borde {
+  box-shadow: 0 0 0 3px var(--ion-background-color), 0 0 0 5px var(--ion-color-primary);
+}

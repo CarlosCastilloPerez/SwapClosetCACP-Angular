@@ -1,0 +1,11 @@
+@if (foto(); as f) {
+  <div class="con-foto">
+    <img [src]="f" alt="Foto de la prenda" />
+    <span class="cambiar"><ion-icon name="camera-outline" aria-hidden="true"></ion-icon> Cambiar</span>
+  </div>
+} @else {
+  <button type="button" class="vacia">
+    <span class="icono"><ion-icon name="camera-outline" aria-hidden="true"></ion-icon></span>
+    <span>{{ texto() }}</span>
+  </button>
+}

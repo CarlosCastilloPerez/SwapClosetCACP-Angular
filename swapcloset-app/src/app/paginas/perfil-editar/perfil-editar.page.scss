@@ -1,0 +1,13 @@
+.contenido { padding: 8px 16px calc(24px + var(--ion-safe-area-bottom, 0px)); }
+
+.foto { display: flex; justify-content: center; margin: 8px 0 22px; }
+
+small { font-weight: 400; color: var(--ion-color-medium); text-transform: none; letter-spacing: 0; }
+
+.tres-columnas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.estilos { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }

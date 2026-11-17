@@ -1,0 +1,58 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-searchbar placeholder="Buscar prendas, marcas…" [(ngModel)]="busqueda" [debounce]="200"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Filtros en forma de píldora -->
+  <div class="fila-scroll filtros">
+    <ion-select class="filtro-select" [class.activo]="categoria" aria-label="Categoría" placeholder="Categoría"
+                interface="popover" [(ngModel)]="categoria">
+      <ion-select-option value="">Todas</ion-select-option>
+      @for (c of categorias; track c.id) {
+        <ion-select-option [value]="c.nombre">{{ c.nombre }}</ion-select-option>
+      }
+    </ion-select>
+
+    <ion-select class="filtro-select" [class.activo]="talla" aria-label="Talla" placeholder="Talla"
+                interface="popover" [(ngModel)]="talla">
+      <ion-select-option value="">Todas</ion-select-option>
+      @for (t of tallas; track t) {
+        <ion-select-option [value]="t">{{ t }}</ion-select-option>
+      }
+    </ion-select>
+
+    <ion-select class="filtro-select" [class.activo]="tipoOferta" aria-label="Tipo" placeholder="Tipo"
+                interface="popover" [(ngModel)]="tipoOferta">
+      <ion-select-option value="">Todos</ion-select-option>
+      <ion-select-option value="INTERCAMBIO">Intercambio</ion-select-option>
+      <ion-select-option value="PRESTAMO">Préstamo</ion-select-option>
+    </ion-select>
+
+    <ion-select class="filtro-select" aria-label="Ordenar" interface="popover" [(ngModel)]="orden">
+      <ion-select-option value="populares">Populares</ion-select-option>
+      <ion-select-option value="recientes">Más recientes</ion-select-option>
+      <ion-select-option value="az">A–Z</ion-select-option>
+    </ion-select>
+  </div>
+
+  <h2 class="titulo-resultados">
+    @if (hayFiltros) {
+      {{ resultados.length }} {{ resultados.length === 1 ? 'resultado' : 'resultados' }}
+    } @else {
+      Resultados populares
+    }
+  </h2>
+
+  <div class="rejilla">
+    @for (prenda of resultados; track prenda.id; let i = $index) {
+      <app-tarjeta-prenda class="entrada" [style.--orden]="i" [prenda]="prenda" seccion="busqueda" />
+    } @empty {
+      <app-estado-vacio class="todo-el-ancho" icono="search-outline" titulo="Sin resultados"
+                        texto="Prueba con otra palabra o quita los filtros.">
+        <ion-button fill="outline" (click)="limpiar()">Quitar filtros</ion-button>
+      </app-estado-vacio>
+    }
+  </div>
+</ion-content>

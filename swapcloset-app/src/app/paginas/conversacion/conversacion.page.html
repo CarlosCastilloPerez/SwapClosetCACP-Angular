@@ -1,0 +1,99 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/chat"></ion-back-button></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (solicitud(); as s) {
+    <div class="contenido">
+      <!-- Persona -->
+      <div class="persona">
+        <app-avatar [perfil]="persona()" [tamano]="48" />
+        <h1>{{ nombre() }}</h1>
+      </div>
+
+      <!-- Resumen de la solicitud -->
+      @if (prenda(); as p) {
+        <div class="resumen">
+          <img [src]="fotoDe(p)" [alt]="p.titulo" [routerLink]="['/app/inicio', p.id]" />
+          <div class="datos">
+            <strong>{{ p.titulo }}</strong>
+            <div class="chips">
+              <app-chip-oferta [tipo]="s.tipoSolicitud" />
+              <app-chip-estado [estado]="s.estado" />
+            </div>
+            @switch (s.tipoSolicitud) {
+              @case ('INTERCAMBIO') {
+                @if (prendaOfrecida(); as o) {
+                  <span class="detalle">{{ recibida() ? 'Te ofrece' : 'Ofreces' }}: {{ o.titulo }}</span>
+                }
+              }
+              @case ('PRESTAMO') {
+                <span class="detalle">Del {{ s.fechaInicioPrestamo | date:'d MMM' }} al {{ s.fechaFin | date:'d MMM' }}</span>
+              }
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Mensajes -->
+      <div class="mensajes">
+        @for (m of mensajes; track m.id) {
+          <div class="burbuja" [class.mia]="m.idEmisor === miId">
+            <p>{{ m.contenido }}</p>
+            <time>{{ m.fechaEnvio | date:'HH:mm' }}</time>
+          </div>
+        } @empty {
+          <p class="sin-mensajes">Todavía no hay mensajes. ¡Escribe el primero!</p>
+        }
+      </div>
+
+      <!-- Acciones según el estado de la solicitud -->
+      <div class="acciones">
+        @switch (s.estado) {
+          @case ('PENDIENTE') {
+            @if (recibida()) {
+              <ion-button color="success" (click)="cambiarEstado('ACEPTADA')">Aceptar</ion-button>
+              <ion-button color="danger" (click)="cambiarEstado('RECHAZADA')">Rechazar</ion-button>
+            } @else {
+              <ion-button fill="clear" color="medium" (click)="cambiarEstado('CANCELADA')">Cancelar solicitud</ion-button>
+            }
+          }
+          @case ('ACEPTADA') {
+            <ion-button fill="outline" (click)="cambiarEstado('FINALIZADA')">
+              <ion-icon slot="start" name="checkmark-done-outline"></ion-icon> Marcar como finalizada
+            </ion-button>
+          }
+          @case ('FINALIZADA') {
+            <ion-button [routerLink]="['/app/chat', s.id, 'valorar']">
+              <ion-icon slot="start" name="star-outline"></ion-icon> Valorar a {{ nombre() }}
+            </ion-button>
+          }
+        }
+      </div>
+    </div>
+  } @else {
+    <app-estado-vacio icono="chatbubbles-outline" titulo="Conversación no encontrada">
+      <ion-button fill="outline" routerLink="/app/chat" routerDirection="root">Ver mensajes</ion-button>
+    </app-estado-vacio>
+  }
+</ion-content>
+
+@if (solicitud()) {
+  <ion-footer>
+    <ion-toolbar>
+      @if (chatAbierto) {
+        <div class="escribir">
+          <ion-input placeholder="Responder…" aria-label="Escribe un mensaje" [(ngModel)]="texto"
+                     (keyup.enter)="enviar()" [maxlength]="1000"></ion-input>
+          <ion-button shape="round" [disabled]="!texto.trim()" (click)="enviar()" aria-label="Enviar">
+            <ion-icon slot="icon-only" name="send"></ion-icon>
+          </ion-button>
+        </div>
+      } @else {
+        <p class="cerrado">La conversación está cerrada porque la solicitud ya no está activa.</p>
+      }
+    </ion-toolbar>
+  </ion-footer>
+}

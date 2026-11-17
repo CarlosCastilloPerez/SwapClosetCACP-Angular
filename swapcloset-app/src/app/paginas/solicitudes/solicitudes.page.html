@@ -1,0 +1,39 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/perfil"></ion-back-button></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <h1 class="titulo-pagina">Solicitudes</h1>
+
+  <div class="segmento">
+    <ion-segment [(ngModel)]="bandeja">
+      <ion-segment-button value="RECIBIDAS"><ion-label>Recibidas</ion-label></ion-segment-button>
+      <ion-segment-button value="ENVIADAS"><ion-label>Enviadas</ion-label></ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <ion-list lines="full">
+    @for (s of lista; track s.id) {
+      <ion-item [routerLink]="['/app/chat', s.id]" [button]="true" [detail]="false">
+        <app-avatar slot="start" [perfil]="persona(s)" [tamano]="48" />
+        <ion-label>
+          <h2>{{ nombre(s) }}</h2>
+          <p>{{ s.tipoSolicitud === 'INTERCAMBIO' ? 'Intercambio' : 'Préstamo' }} · {{ tituloPrenda(s) }}</p>
+          <app-chip-estado [estado]="s.estado" />
+        </ion-label>
+        <div slot="end" class="lado">
+          <ion-note>{{ s.fechaCreacion | cuando }}</ion-note>
+          @if (sinLeer(s)) {
+            <span class="punto" aria-label="Mensajes sin leer"></span>
+          }
+        </div>
+      </ion-item>
+    } @empty {
+      <app-estado-vacio icono="swap-horizontal-outline"
+                        [titulo]="bandeja === 'RECIBIDAS' ? 'Nadie te ha pedido nada aún' : 'No has enviado solicitudes'"
+                        texto="Las solicitudes de intercambio y préstamo aparecerán aquí." />
+    }
+  </ion-list>
+</ion-content>

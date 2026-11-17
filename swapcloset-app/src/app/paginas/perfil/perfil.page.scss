@@ -1,0 +1,82 @@
+.cabecera-perfil {
+  text-align: center;
+  padding: calc(28px + var(--ion-safe-area-top, 0px)) 16px 8px;   /* respeta la muesca del móvil */
+
+  h1 { margin: 14px 0 0; font-size: 22px; }
+}
+
+.ciudad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ion-color-medium);
+}
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 18px;
+  padding: 10px 0;
+  border-radius: var(--app-radio);
+  background: var(--app-superficie);
+  box-shadow: 0 0 0 1px var(--app-borde);
+
+  div + div { border-left: 1px solid var(--app-borde); }
+  strong { display: flex; align-items: center; justify-content: center; gap: 2px;
+           font-family: var(--app-fuente-titulos); font-size: 18px; }
+  strong ion-icon { font-size: 14px; color: var(--ion-color-warning); }
+  span { font-size: 12px; color: var(--ion-color-medium); }
+}
+
+.editar {
+  --background: var(--app-superficie);
+  --border-color: var(--app-borde);
+  --border-width: 1px;
+  width: 75%;
+  margin-top: 16px;
+}
+
+.secciones {
+  padding: 0 16px;
+
+  h2 { margin: 22px 0 10px; font-size: 18px; }
+}
+
+.boton-solicitudes {
+  --background: var(--ion-color-medium);
+  margin: 0;
+
+  ion-badge { margin-left: 6px; border-radius: 10px; }
+}
+
+.fila-titulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+
+  span { font-size: 13px; }
+}
+
+.estilos { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.estilo {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.estilo.menta   { background: var(--app-intercambio-fondo); color: var(--app-intercambio-texto); }
+.estilo.vintage { background: var(--app-vintage-fondo);     color: var(--app-vintage-texto); }
+
+.sin-estilo { color: var(--ion-color-medium); font-size: 14px; }
+
+.rejilla { margin-top: 2px; }
+
+.con-margen { margin: 8px 20px 0; }
+
+ion-item ion-icon[slot="start"] { color: var(--ion-color-medium); margin-inline-end: 14px; }
+.salir ion-label { text-align: center; }
+.ultima { margin-bottom: 32px; }

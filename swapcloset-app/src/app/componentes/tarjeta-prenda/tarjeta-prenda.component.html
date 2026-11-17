@@ -1,0 +1,24 @@
+<ion-card [routerLink]="['/app/' + seccion(), prenda().id]" [button]="true">
+  <div class="foto">
+    <img [src]="foto()" [alt]="prenda().titulo" loading="lazy" />
+    <button class="favorita" type="button" (click)="cambiarFavorita($event)"
+            [attr.aria-label]="prenda().favorita ? 'Quitar de favoritas' : 'Añadir a favoritas'">
+      <ion-icon [name]="prenda().favorita ? 'heart' : 'heart-outline'"></ion-icon>
+    </button>
+  </div>
+
+  <div class="cuerpo">
+    <h3>{{ prenda().titulo }}</h3>
+    <div class="dueno">
+      <app-avatar [perfil]="dueno()" [tamano]="20" />
+      <span>{{ nombreDueno() }}</span>
+    </div>
+    <div class="pie">
+      <div class="ofertas">
+        @if (prenda().permiteIntercambio) { <app-chip-oferta [tipo]="'INTERCAMBIO'" /> }
+        @if (prenda().permitePrestamo) { <app-chip-oferta [tipo]="'PRESTAMO'" /> }
+      </div>
+      <span class="talla">{{ prenda().talla }}</span>
+    </div>
+  </div>
+</ion-card>

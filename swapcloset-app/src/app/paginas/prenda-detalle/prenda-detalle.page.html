@@ -1,0 +1,69 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/inicio"></ion-back-button></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (prenda(); as p) {
+    <div class="contenido">
+      <div class="tarjeta">
+        <div class="foto">
+          <img [src]="foto()" [alt]="p.titulo" />
+          <button class="favorita" type="button" (click)="cambiarFavorita()"
+                  [attr.aria-label]="p.favorita ? 'Quitar de favoritas' : 'Añadir a favoritas'">
+            <ion-icon [name]="p.favorita ? 'heart' : 'heart-outline'"></ion-icon>
+          </button>
+        </div>
+
+        <div class="cuerpo">
+          <h1>{{ p.titulo }}</h1>
+          <div class="dueno">
+            <app-avatar [perfil]="dueno()" [tamano]="24" />
+            <span>{{ nombreDueno() }}</span>
+            @if (dueno(); as d) {
+              <span class="reputacion"><ion-icon name="star"></ion-icon> {{ d.reputacionMedia | number:'1.1-1' }}</span>
+            }
+          </div>
+
+          @if (p.condiciones) {
+            <p class="condiciones">{{ p.condiciones }}</p>
+          }
+
+          <div class="pie">
+            <div class="ofertas">
+              @if (p.permiteIntercambio) { <app-chip-oferta [tipo]="'INTERCAMBIO'" /> }
+              @if (p.permitePrestamo) { <app-chip-oferta [tipo]="'PRESTAMO'" /> }
+            </div>
+            <span class="talla">{{ p.talla }}</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="titulo-grupo">Detalles</p>
+      <ion-list [inset]="true">
+        <ion-item><ion-label>Marca</ion-label><ion-note slot="end">{{ p.marca }}</ion-note></ion-item>
+        <ion-item><ion-label>Estado</ion-label><ion-note slot="end">{{ textoEstado(p.estado) }}</ion-note></ion-item>
+        <ion-item><ion-label>Categoría</ion-label><ion-note slot="end">{{ p.categoriaNombre }}</ion-note></ion-item>
+        <ion-item><ion-label>Ubicación</ion-label><ion-note slot="end">{{ dueno()?.ciudad }}</ion-note></ion-item>
+        <ion-item><ion-label>Publicada</ion-label><ion-note slot="end">{{ p.fechaPublicacion | date:'d MMM y' }}</ion-note></ion-item>
+      </ion-list>
+
+      <p class="titulo-grupo">Descripción</p>
+      <p class="descripcion">{{ p.descripcion }}</p>
+
+      @if (esMia()) {
+        <p class="aviso"><ion-icon name="information-circle-outline"></ion-icon> Esta prenda es tuya.</p>
+      } @else if (p.disponibilidad) {
+        <ion-button expand="block" [routerLink]="['/app/inicio', p.id, 'solicitar']">Solicitar</ion-button>
+      } @else {
+        <p class="aviso">Ahora mismo no está disponible.</p>
+      }
+    </div>
+  } @else {
+    <app-estado-vacio icono="shirt-outline" titulo="Prenda no encontrada"
+                      texto="Puede que su dueño la haya retirado.">
+      <ion-button fill="outline" routerLink="/app/inicio" routerDirection="root">Volver al inicio</ion-button>
+    </app-estado-vacio>
+  }
+</ion-content>

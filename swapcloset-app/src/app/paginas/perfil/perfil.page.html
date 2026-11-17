@@ -1,0 +1,78 @@
+<ion-content [fullscreen]="true">
+  <!-- Cabecera -->
+  <div class="cabecera-perfil">
+    <app-avatar [perfil]="perfil" [tamano]="80" [borde]="true" />
+    <h1>{{ nombre }}</h1>
+    <p class="ciudad"><ion-icon name="location-outline"></ion-icon> {{ perfil.ciudad }}, España</p>
+
+    <div class="estadisticas">
+      <div><strong>{{ misPrendas.length }}</strong><span>Prendas</span></div>
+      <div><strong>{{ perfil.reputacionMedia | number:'1.1-1' }} <ion-icon name="star"></ion-icon></strong><span>Valoración</span></div>
+      <div><strong>{{ perfil.intercambios }}</strong><span>Intercambios</span></div>
+    </div>
+
+    <ion-button class="editar" fill="outline" color="dark" routerLink="/app/perfil/editar">Editar perfil</ion-button>
+  </div>
+
+  <div class="secciones">
+    <!-- Solicitudes -->
+    <h2>Solicitudes</h2>
+    <ion-button class="boton-solicitudes" size="small" routerLink="/app/perfil/solicitudes">
+      Solicitudes
+      @if (pendientes > 0) {
+        <ion-badge color="danger">{{ pendientes }}</ion-badge>
+      }
+    </ion-button>
+
+    <!-- Mi estilo -->
+    <div class="fila-titulo">
+      <h2>Mi estilo</h2>
+      <span>Talla: {{ perfil.tallaCamiseta }}</span>
+    </div>
+    <div class="estilos">
+      @for (e of perfil.estilos; track e) {
+        <span [class]="claseEstilo(e)">{{ e }}</span>
+      } @empty {
+        <span class="sin-estilo">Aún no has elegido estilos.</span>
+      }
+    </div>
+
+    <!-- Mis publicaciones -->
+    <h2>Mis publicaciones</h2>
+  </div>
+
+  <div class="rejilla">
+    @for (prenda of misPrendas; track prenda.id; let i = $index) {
+      <app-tarjeta-prenda class="entrada" [style.--orden]="i" [prenda]="prenda" seccion="perfil/prenda" />
+    } @empty {
+      <app-estado-vacio class="todo-el-ancho" icono="shirt-outline" titulo="Todavía no has publicado nada"
+                        texto="Sube la primera prenda de tu armario.">
+        <ion-button routerLink="/app/publicar">Publicar prenda</ion-button>
+      </app-estado-vacio>
+    }
+  </div>
+
+  <!-- Preferencias -->
+  <p class="titulo-grupo con-margen">Preferencias</p>
+  <ion-list [inset]="true">
+    <ion-item>
+      <ion-icon slot="start" name="moon-outline"></ion-icon>
+      <ion-toggle [checked]="modoOscuro" (ionChange)="cambiarTema($event)">Modo oscuro</ion-toggle>
+    </ion-item>
+    <ion-item>
+      <ion-icon slot="start" name="notifications-outline"></ion-icon>
+      <ion-toggle [checked]="true">Avisos de solicitudes</ion-toggle>
+    </ion-item>
+    <ion-item [button]="true" [detail]="true" routerLink="/notificaciones">
+      <ion-icon slot="start" name="mail-unread-outline"></ion-icon>
+      <ion-label>Notificaciones</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list [inset]="true" class="ultima">
+    <ion-item [button]="true" routerLink="/bienvenida" routerDirection="root" class="salir">
+      <ion-icon slot="start" name="log-out-outline" color="danger"></ion-icon>
+      <ion-label color="danger">Cerrar sesión</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

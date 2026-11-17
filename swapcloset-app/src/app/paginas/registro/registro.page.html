@@ -1,0 +1,82 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/bienvenida"></ion-back-button></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="pantalla">
+    <h1>Crear cuenta</h1>
+
+    <div class="campo">
+      <label for="reg-nombre">Nombre completo</label>
+      <ion-input id="reg-nombre" aria-label="Nombre completo" mode="md" fill="outline" placeholder="Carlos Castillo" autocomplete="name"
+                 [(ngModel)]="nombre"></ion-input>
+    </div>
+
+    <div class="campo">
+      <label for="reg-usuario">Nombre de usuario</label>
+      <ion-input id="reg-usuario" aria-label="Nombre de usuario" mode="md" fill="outline" placeholder="carloscastillo" autocomplete="username"
+                 [(ngModel)]="username"></ion-input>
+    </div>
+
+    <div class="campo">
+      <label for="reg-email">Correo electrónico</label>
+      <ion-input id="reg-email" aria-label="Correo electrónico" mode="md" fill="outline" type="email" placeholder="ccarloscastillo&#64;safareyes.es"
+                 autocomplete="email" [(ngModel)]="email"></ion-input>
+    </div>
+
+    <div class="campo">
+      <label for="reg-contrasena">Contraseña</label>
+      <ion-input id="reg-contrasena" aria-label="Contraseña" mode="md" fill="outline" type="password" placeholder="Mínimo 8 caracteres"
+                 autocomplete="new-password" [(ngModel)]="contrasena">
+        <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+      </ion-input>
+    </div>
+
+    <div class="dos-columnas">
+      <div class="campo">
+        <span class="etiqueta">Fecha de nacimiento</span>
+        <ion-datetime-button datetime="fecha-nacimiento"></ion-datetime-button>
+      </div>
+      <div class="campo">
+        <label for="reg-talla">Talla</label>
+        <ion-select id="reg-talla" aria-label="Talla" mode="md" fill="outline" placeholder="Talla" interface="action-sheet"
+                    cancelText="Cancelar" [(ngModel)]="talla">
+          @for (t of tallas; track t) {
+            <ion-select-option [value]="t">{{ t }}</ion-select-option>
+          }
+        </ion-select>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="reg-ciudad">Localidad</label>
+      <ion-input id="reg-ciudad" aria-label="Localidad" mode="md" fill="outline" placeholder="Sevilla" [(ngModel)]="ciudad"></ion-input>
+      <p class="ayuda">Solo tu zona, nunca tu ubicación exacta</p>
+    </div>
+
+    <div class="campo">
+      <span class="etiqueta">Estilo preferido <small>(hasta 5)</small></span>
+      <div class="estilos">
+        @for (e of estilos; track e.id) {
+          <ion-chip class="filtro" [class.activo]="estilosElegidos.includes(e.id)" (click)="cambiarEstilo(e.id)">
+            {{ e.nombre }}
+          </ion-chip>
+        }
+      </div>
+    </div>
+
+    <!-- En la Entrega 2: POST /api/v1/auth/registro -->
+    <ion-button expand="block" routerLink="/app/inicio" routerDirection="root">Registrarse</ion-button>
+  </div>
+
+  <!-- El calendario vive en una ventana que se abre al tocar la fecha -->
+  <ion-modal [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime id="fecha-nacimiento" presentation="date" locale="es-ES" [firstDayOfWeek]="1"
+                    [max]="hace16Anios" [preferWheel]="true" [(ngModel)]="fechaNacimiento"
+                    [showDefaultButtons]="true" doneText="Aceptar" cancelText="Cancelar"></ion-datetime>
+    </ng-template>
+  </ion-modal>
+</ion-content>

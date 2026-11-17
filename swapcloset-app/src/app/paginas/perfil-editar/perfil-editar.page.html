@@ -1,0 +1,78 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/perfil"></ion-back-button></ion-buttons>
+    <ion-title>Editar perfil</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [strong]="true" [disabled]="!puedeGuardar" (click)="guardar()">Guardar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="contenido">
+    <div class="foto">
+      <app-avatar [perfil]="perfil" [tamano]="80" [borde]="true" />
+    </div>
+
+    <div class="dos-columnas">
+      <div class="campo">
+        <label for="ed-nombre">Nombre</label>
+        <ion-input id="ed-nombre" aria-label="Nombre" mode="md" fill="outline" [(ngModel)]="nombre"></ion-input>
+      </div>
+      <div class="campo">
+        <label for="ed-apellido1">Primer apellido</label>
+        <ion-input id="ed-apellido1" aria-label="Primer apellido" mode="md" fill="outline" [(ngModel)]="apellido1"></ion-input>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="ed-apellido2">Segundo apellido <small>(opcional)</small></label>
+      <ion-input id="ed-apellido2" aria-label="Segundo apellido" mode="md" fill="outline" [(ngModel)]="apellido2"></ion-input>
+    </div>
+
+    <div class="campo">
+      <label for="ed-ciudad">Localidad</label>
+      <ion-input id="ed-ciudad" aria-label="Localidad" mode="md" fill="outline" [(ngModel)]="ciudad"></ion-input>
+      <p class="ayuda">Solo tu zona, nunca tu ubicación exacta</p>
+    </div>
+
+    <div class="campo">
+      <label for="ed-bio">Sobre mí</label>
+      <ion-textarea id="ed-bio" aria-label="Sobre mí" mode="md" fill="outline" [autoGrow]="true" [rows]="3" [counter]="true" [maxlength]="300"
+                    placeholder="Cuéntale a la comunidad qué tipo de ropa te gusta…" [(ngModel)]="biografia"></ion-textarea>
+    </div>
+
+    <p class="titulo-grupo">Mis tallas</p>
+    <div class="tres-columnas">
+      <div class="campo">
+        <label for="ed-camiseta">Camiseta</label>
+        <ion-select id="ed-camiseta" aria-label="Camiseta" mode="md" fill="outline" interface="popover" [(ngModel)]="tallaCamiseta">
+          @for (t of tallasRopa; track t) { <ion-select-option [value]="t">{{ t }}</ion-select-option> }
+        </ion-select>
+      </div>
+      <div class="campo">
+        <label for="ed-pantalon">Pantalón</label>
+        <ion-select id="ed-pantalon" aria-label="Pantalón" mode="md" fill="outline" interface="popover" [(ngModel)]="tallaPantalon">
+          @for (t of tallasPantalon; track t) { <ion-select-option [value]="t">{{ t }}</ion-select-option> }
+        </ion-select>
+      </div>
+      <div class="campo">
+        <label for="ed-zapatos">Zapatos</label>
+        <ion-select id="ed-zapatos" aria-label="Zapatos" mode="md" fill="outline" interface="popover" [(ngModel)]="tallaZapatos">
+          @for (t of tallasCalzado; track t) { <ion-select-option [value]="t">{{ t }}</ion-select-option> }
+        </ion-select>
+      </div>
+    </div>
+
+    <p class="titulo-grupo">Mi estilo <small>(hasta 5)</small></p>
+    <div class="estilos">
+      @for (e of estilos; track e.id) {
+        <ion-chip class="filtro" [class.activo]="estilosElegidos.includes(e.nombre)" (click)="cambiarEstilo(e.nombre)">
+          {{ e.nombre }}
+        </ion-chip>
+      }
+    </div>
+
+    <ion-button expand="block" [disabled]="!puedeGuardar" (click)="guardar()">Guardar cambios</ion-button>
+  </div>
+</ion-content>

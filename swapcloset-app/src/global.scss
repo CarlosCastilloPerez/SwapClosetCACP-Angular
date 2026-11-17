@@ -1,0 +1,164 @@
+/* ── Fuentes (al principio del fichero) ──────── */
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/700.css';
+@import '@fontsource/outfit/600.css';
+@import '@fontsource/outfit/700.css';
+
+/*
+ * Estilos de Ionic (los que pone el CLI al crear el proyecto).
+ * Si tu global.scss generado tiene alguno más, déjalo.
+ */
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
+@import '@ionic/angular/css/display.css';
+
+/* Modo oscuro: se activa cuando <html> tiene la clase "ion-palette-dark" */
+@import '@ionic/angular/css/palettes/dark.class.css';
+
+
+/* ═══════════════ Estilos generales de SwapCloset ═══════════════ */
+
+h1, h2, h3, ion-title {
+  font-family: var(--app-fuente-titulos);
+  letter-spacing: -0.01em;
+}
+
+ion-toolbar {
+  --background: var(--ion-background-color);   /* la barra, del color del fondo */
+  --border-width: 0;                             /* sin línea debajo */
+}
+
+/* La marca «SwapCloset» en verde menta */
+.marca {
+  font-family: var(--app-fuente-titulos);
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+/* Botones redondeados tipo píldora, como en el Figma */
+ion-button {
+  --border-radius: 999px;
+  text-transform: none;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+ion-button[expand="block"] {
+  min-height: 50px;
+}
+
+/* ── Campos de formulario (ion-input, ion-select, ion-textarea) ── */
+.campo {
+  margin-bottom: 14px;
+
+  > label, > .etiqueta {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 6px 2px;
+  }
+
+  ion-input, ion-textarea, ion-select {
+    --background: var(--app-superficie);
+    --border-radius: var(--app-radio-campo);
+    --border-color: var(--app-borde);
+    --highlight-color-focused: var(--ion-color-primary);
+    --padding-start: 14px;
+    --padding-end: 14px;
+    font-size: 15px;
+  }
+
+  .ayuda {
+    margin: 4px 0 0 2px;
+    font-size: 11px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Títulos de grupo, como en los Ajustes del móvil */
+.titulo-grupo {
+  margin: 20px 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ion-color-medium);
+}
+
+/* ── Chips de filtro (Todo · Casual · Formal…) ── */
+ion-chip.filtro {
+  --background: var(--app-superficie);
+  --color: var(--ion-text-color);
+  border: 1px solid var(--app-borde);
+  font-weight: 500;
+  height: 32px;
+  margin: 0;
+  flex-shrink: 0;
+}
+ion-chip.filtro.activo {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+  border-color: transparent;
+}
+
+/* Fila que se desliza en horizontal (chips) */
+.fila-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 16px 12px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Rejilla de tarjetas de 2 columnas */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  padding: 0 16px 24px;
+}
+.todo-el-ancho {
+  grid-column: 1 / -1;
+}
+
+/* Listas agrupadas con nuestro estilo */
+ion-list[inset="true"], ion-list.list-inset {
+  border-radius: var(--app-radio);
+}
+
+/* Cabecera de las pantallas interiores (flecha + título grande, como en el Figma) */
+.titulo-pagina {
+  margin: 4px 16px 12px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* ── Tarjetas que entran escalonadas ── */
+.entrada {
+  animation: aparecer 0.4s ease-out both;
+  animation-delay: calc(var(--orden, 0) * 60ms);
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Respeta a quien ha desactivado las animaciones en su móvil */
+@media (prefers-reduced-motion: reduce) {
+  .entrada { animation: none; }
+}

@@ -1,0 +1,12 @@
+:host { display: inline-block; }
+
+.chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.intercambio { background: var(--app-intercambio-fondo); color: var(--app-intercambio-texto); }
+.prestamo    { background: var(--app-prestamo-fondo);    color: var(--app-prestamo-texto); }

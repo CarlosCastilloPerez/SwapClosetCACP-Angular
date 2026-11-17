@@ -1,0 +1,36 @@
+.contenido { padding: 4px 16px calc(24px + var(--ion-safe-area-bottom, 0px)); }
+
+small { font-weight: 400; color: var(--ion-color-medium); }
+
+.ayuda-publicar {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ion-color-medium);
+}
+
+ion-button[expand="block"] { margin-top: 10px; }
+
+/* Rejilla de la fototeca */
+.fototeca {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+
+  button {
+    padding: 0;
+    border: 0;
+    aspect-ratio: 1;
+    background: var(--app-borde);
+    position: relative;
+  }
+
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  button.elegida::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 4px solid var(--ion-color-primary);
+  }
+}

@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/app/inicio"></ion-back-button></ion-buttons>
+    <ion-title>Notificaciones</ion-title>
+    @if (hayNoLeidas) {
+      <ion-buttons slot="end">
+        <ion-button (click)="marcarTodas()">Leídas</ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="filtro">
+      <ion-segment-button value="todas"><ion-label>Todas</ion-label></ion-segment-button>
+      <ion-segment-button value="noLeidas"><ion-label>No leídas</ion-label></ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @for (grupo of grupos; track grupo.titulo) {
+    <p class="titulo-grupo">{{ grupo.titulo }}</p>
+    <ion-list [inset]="true">
+      @for (n of grupo.lista; track n.id) {
+        <ion-item [button]="!!n.enlace" [detail]="false" [routerLink]="n.enlace" (click)="abrir(n)">
+          <div slot="start" class="icono" [class]="n.tipo.toLowerCase()">
+            @switch (n.tipo) {
+              @case ('SOLICITUD')  { <ion-icon name="swap-horizontal-outline"></ion-icon> }
+              @case ('MENSAJE')    { <ion-icon name="chatbubble-outline"></ion-icon> }
+              @case ('VALORACION') { <ion-icon name="star-outline"></ion-icon> }
+              @default             { <ion-icon name="sparkles-outline"></ion-icon> }
+            }
+          </div>
+          <ion-label class="ion-text-wrap">
+            <h3 [class.sin-leer]="!n.leida">{{ n.mensaje }}</h3>
+            <ion-note>{{ n.fecha | cuando }}</ion-note>
+          </ion-label>
+          @if (!n.leida) {
+            <span slot="end" class="punto" aria-label="No leída"></span>
+          }
+        </ion-item>
+      }
+    </ion-list>
+  } @empty {
+    <app-estado-vacio icono="notifications-outline" titulo="Todo al día"
+                      texto="No tienes notificaciones pendientes." />
+  }
+</ion-content>

@@ -1,0 +1,54 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="marca">SwapCloset</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="campana" routerLink="/notificaciones" aria-label="Notificaciones">
+        <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+        @if (notificacionesSinLeer > 0) {
+          <ion-badge color="danger">{{ notificacionesSinLeer }}</ion-badge>
+        }
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" [scrollEvents]="true" (ionScroll)="alHacerScroll($event)">
+  <ion-refresher slot="fixed" (ionRefresh)="recargar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large" class="marca">SwapCloset</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Filtros por categoría -->
+  <div class="fila-scroll">
+    <ion-chip class="filtro" [class.activo]="filtro === 'Todo'" (click)="filtro = 'Todo'">Todo</ion-chip>
+    @for (c of categorias; track c.id) {
+      <ion-chip class="filtro" [class.activo]="filtro === c.nombre" (click)="filtro = c.nombre">{{ c.nombre }}</ion-chip>
+    }
+  </div>
+
+  <!-- Prendas -->
+  <div class="rejilla">
+    @for (prenda of prendasVisibles; track prenda.id; let i = $index) {
+      <app-tarjeta-prenda class="entrada" [style.--orden]="i" [prenda]="prenda" />
+    } @empty {
+      <app-estado-vacio class="todo-el-ancho" icono="shirt-outline" titulo="Nada por aquí todavía"
+                        texto="Nadie ha publicado prendas de esta categoría.">
+        <ion-button fill="outline" (click)="filtro = 'Todo'">Ver todas</ion-button>
+      </app-estado-vacio>
+    }
+  </div>
+
+  <!-- Botón flotante: volver arriba (solo aparece al bajar) -->
+  @if (verSubir) {
+    <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+      <ion-fab-button size="small" (click)="subir()" aria-label="Volver arriba">
+        <ion-icon name="arrow-up"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  }
+</ion-content>

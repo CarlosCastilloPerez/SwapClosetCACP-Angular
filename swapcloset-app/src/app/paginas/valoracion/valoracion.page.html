@@ -1,0 +1,34 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button [defaultHref]="'/app/chat/' + id()"></ion-back-button></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="contenido">
+    <h1 class="titulo">Valoración</h1>
+
+    <div class="persona">
+      <app-avatar [perfil]="persona()" [tamano]="48" />
+      <h2>{{ nombre() }}</h2>
+    </div>
+
+    @if (solicitud()?.estado === 'FINALIZADA') {
+      <span class="burbuja">Deja aquí tu valoración</span>
+
+      <app-selector-estrellas [(valor)]="puntuacion" [tamano]="44" />
+      <p class="texto-puntuacion">{{ textos[puntuacion] }}</p>
+
+      <div class="campo">
+        <label for="val-comentario">Comentario <small>(opcional)</small></label>
+        <ion-textarea id="val-comentario" aria-label="Comentario" mode="md" fill="outline" [autoGrow]="true" [rows]="4" [counter]="true"
+                      [maxlength]="1000" placeholder="¿Qué tal ha ido? ¿La prenda estaba como se describía?"
+                      [(ngModel)]="comentario"></ion-textarea>
+      </div>
+
+      <ion-button expand="block" [disabled]="puntuacion === 0" (click)="enviar()">Enviar valoración</ion-button>
+    } @else {
+      <p class="aviso">Podrás valorar a {{ nombre() }} cuando la solicitud esté finalizada.</p>
+    }
+  </div>
+</ion-content>

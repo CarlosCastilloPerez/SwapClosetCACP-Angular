@@ -1,18 +1,19 @@
 import { Routes } from '@angular/router';
+import { authGuard, invitadoGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'bienvenida', pathMatch: 'full' },
 
   // ── Fuera del menú (antes de entrar) ─────────────────────────
-  { path: 'bienvenida',
+  { path: 'bienvenida', canActivate: [invitadoGuard],
     loadComponent: () => import('./paginas/bienvenida/bienvenida.page').then(m => m.BienvenidaPage) },
-  { path: 'login',
+  { path: 'login', canActivate: [invitadoGuard],
     loadComponent: () => import('./paginas/login/login.page').then(m => m.LoginPage) },
-  { path: 'registro',
+  { path: 'registro', canActivate: [invitadoGuard],
     loadComponent: () => import('./paginas/registro/registro.page').then(m => m.RegistroPage) },
 
   // ── Dentro del menú ──────────────────────────────────────────
-  { path: 'app',
+  { path: 'app', canActivate: [authGuard],
     loadComponent: () => import('./paginas/tabs/tabs.page').then(m => m.TabsPage),
     children: [
       // Pestaña Inicio
@@ -58,7 +59,7 @@ export const routes: Routes = [
   },
 
   // ── Pantalla completa, sin menú ──────────────────────────────
-  { path: 'notificaciones',
+  { path: 'notificaciones', canActivate: [authGuard],
     loadComponent: () => import('./paginas/notificaciones/notificaciones.page').then(m => m.NotificacionesPage) },
 
   // ── Cualquier otra dirección: SIEMPRE LA ÚLTIMA ──────────────

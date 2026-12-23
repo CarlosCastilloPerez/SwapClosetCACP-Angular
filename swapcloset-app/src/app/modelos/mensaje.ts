@@ -1,4 +1,4 @@
-/** Igual que MensajesResponse del backend: cada mensaje pertenece a una solicitud. */
+/** MensajesResponse: cada mensaje pertenece a una solicitud (ids de PERFIL). */
 export interface Mensaje {
   id: number;
   idEmisor: number;
@@ -6,5 +6,5 @@ export interface Mensaje {
   idSolicitud: number;
   contenido: string;
   fechaEnvio: string;
-  leido: boolean;                    // solo en la maqueta, para el punto rojo de «no leído»
+  horaEnvio?: string;
 }

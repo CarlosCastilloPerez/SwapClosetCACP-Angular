@@ -1,21 +1,39 @@
-/**
- * Perfil de una persona usuaria. Mezcla PerfilPublicoResponse y PerfilResponse del backend.
- */
-export interface Perfil {
+import { Prenda } from './prenda';
+
+/** Lo mínimo para pintar a una persona (avatar y nombre). Sirve para propietarios, perfiles y mi sesión. */
+export interface Persona {
   id: number;
-  username: string;
-  nombre: string;
-  apellido1: string;
-  apellido2?: string;
-  email: string;
-  biografia?: string;
-  ciudad: string;
-  tallaCamiseta?: string;
-  tallaPantalon?: string;
-  tallaZapatos?: string;
+  nombre: string | null;           // la API puede devolver null en perfiles sin completar
+  apellido1?: string | null;
+}
+
+/** PerfilPublicoResponse: GET /usuarios/{id} y GET /usuarios/perfil/{perfilId}. */
+export interface PerfilPublico {
+  usuarioId: number;
+  perfilId: number;
+  nombre: string | null;
+  apellido1: string | null;
+  apellido2: string | null;
+  biografia: string | null;
+  ciudad: string | null;
+  tallaZapatos: string | null;
+  tallaCamiseta: string | null;
+  tallaPantalon: string | null;
   estilos: string[];
   reputacionMedia: number;
   numeroValoraciones: number;
-  intercambios: number;              // estadística del Figma («23 Intercambios»)
-  foto?: string;                     // si no hay foto, el avatar muestra las iniciales
+  prendas: Prenda[];                 // solo las disponibles
+}
+
+/** ActualizarMiPerfilRequest: PUT /usuarios/me. */
+export interface ActualizarMiPerfilRequest {
+  nombre?: string;
+  apellido1?: string;
+  apellido2?: string;
+  biografia?: string;
+  ciudad?: string;
+  tallaZapatos?: string;
+  tallaCamiseta?: string;
+  tallaPantalon?: string;
+  estilosIds?: number[];
 }

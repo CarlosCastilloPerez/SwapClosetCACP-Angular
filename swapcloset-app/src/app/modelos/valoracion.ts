@@ -1,9 +1,5 @@
-/** Igual que ValoracionesResponse del backend. Se valora una solicitud FINALIZADA. */
-export interface Valoracion {
-  id: number;
-  idSolicitud: number;
-  idPerfil: number;                  // quién valora
+/** CrearValoracionRequest (POST /solicitudes/{id}/valoraciones). */
+export interface CrearValoracionRequest {
   puntuacion: number;                // de 1 a 5
   comentario: string;
-  fecha: string;
 }

@@ -1,7 +1,8 @@
-/** Categorías y estilos: tablas «categoria» y «estilos» del backend. */
+/** CategoriaResponse y EstilosResponse del backend. */
 export interface Categoria {
   id: number;
   nombre: string;
+  numeroPrendasDisponibles?: number;
 }
 
 export interface Estilo {

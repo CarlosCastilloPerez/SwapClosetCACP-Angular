@@ -1,9 +1,14 @@
-/** Igual que NotificacionResponse del backend. */
+export type TipoNotificacion =
+  | 'SOLICITUD_RECIBIDA' | 'SOLICITUD_ACEPTADA' | 'SOLICITUD_RECHAZADA' | 'NUEVO_MENSAJE'
+  | 'PRESTAMO_VENCE_MANANA' | 'PRESTAMO_RETRASADO' | 'VALORACION_RECIBIDA';
+
+/** NotificacionResponse. */
 export interface Notificacion {
   id: number;
-  tipo: 'SOLICITUD' | 'MENSAJE' | 'VALORACION' | 'SISTEMA';
+  tipo: TipoNotificacion;
   mensaje: string;
+  recurso: string;                   // 'SOLICITUD'
+  recursoId: number;
   leida: boolean;
-  fecha: string;
-  enlace?: string;                   // a dónde lleva al tocarla (solo en la maqueta)
+  creadaEn: string;
 }

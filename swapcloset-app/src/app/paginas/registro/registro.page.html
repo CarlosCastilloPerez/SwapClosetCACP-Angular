@@ -28,7 +28,7 @@
 
     <div class="campo">
       <label for="reg-contrasena">Contraseña</label>
-      <ion-input id="reg-contrasena" aria-label="Contraseña" mode="md" fill="outline" type="password" placeholder="Mínimo 8 caracteres"
+      <ion-input id="reg-contrasena" aria-label="Contraseña" mode="md" fill="outline" type="password" placeholder="Tu contraseña"
                  autocomplete="new-password" [(ngModel)]="contrasena">
         <ion-input-password-toggle slot="end"></ion-input-password-toggle>
       </ion-input>
@@ -59,7 +59,7 @@
     <div class="campo">
       <span class="etiqueta">Estilo preferido <small>(hasta 5)</small></span>
       <div class="estilos">
-        @for (e of estilos; track e.id) {
+        @for (e of estilos(); track e.id) {
           <ion-chip class="filtro" [class.activo]="estilosElegidos.includes(e.id)" (click)="cambiarEstilo(e.id)">
             {{ e.nombre }}
           </ion-chip>
@@ -67,9 +67,12 @@
       </div>
     </div>
 
-    <!-- En la Entrega 2: POST /api/v1/auth/registro -->
-    <ion-button expand="block" routerLink="/app/inicio" routerDirection="root">Registrarse</ion-button>
-  </div>
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+    <ion-button expand="block" [disabled]="enviando() || !puedeEnviar" (click)="registrar()">
+      {{ enviando() ? 'Creando cuenta…' : 'Registrarse' }}
+    </ion-button>
 
   <!-- El calendario vive en una ventana que se abre al tocar la fecha -->
   <ion-modal [keepContentsMounted]="true">

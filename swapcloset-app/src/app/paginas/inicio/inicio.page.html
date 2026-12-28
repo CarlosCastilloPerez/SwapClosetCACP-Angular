@@ -4,8 +4,8 @@
     <ion-buttons slot="end">
       <ion-button class="campana" routerLink="/notificaciones" aria-label="Notificaciones">
         <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
-        @if (notificacionesSinLeer > 0) {
-          <ion-badge color="danger">{{ notificacionesSinLeer }}</ion-badge>
+        @if (notis.noLeidas() > 0) {
+          <ion-badge color="danger">{{ notis.noLeidas() }}</ion-badge>
         }
       </ion-button>
     </ion-buttons>
@@ -25,26 +25,43 @@
 
   <!-- Filtros por categoría -->
   <div class="fila-scroll">
-    <ion-chip class="filtro" [class.activo]="filtro === 'Todo'" (click)="filtro = 'Todo'">Todo</ion-chip>
-    @for (c of categorias; track c.id) {
-      <ion-chip class="filtro" [class.activo]="filtro === c.nombre" (click)="filtro = c.nombre">{{ c.nombre }}</ion-chip>
+    <ion-chip class="filtro" [class.activo]="filtro() === 'Todo'" (click)="elegir('Todo')">Todo</ion-chip>
+    @for (c of categorias(); track c.id) {
+      <ion-chip class="filtro" [class.activo]="filtro() === c.nombre" (click)="elegir(c.nombre)">{{ c.nombre }}</ion-chip>
     }
   </div>
 
-  <!-- Prendas -->
-  <div class="rejilla">
-    @for (prenda of prendasVisibles; track prenda.id; let i = $index) {
-      <app-tarjeta-prenda class="entrada" [style.--orden]="i" [prenda]="prenda" />
-    } @empty {
-      <app-estado-vacio class="todo-el-ancho" icono="shirt-outline" titulo="Nada por aquí todavía"
-                        texto="Nadie ha publicado prendas de esta categoría.">
-        <ion-button fill="outline" (click)="filtro = 'Todo'">Ver todas</ion-button>
-      </app-estado-vacio>
-    }
-  </div>
+  <!-- Prendas: cargando · error · vacío · datos -->
+  @if (cargando() && !prendas().length) {
+    <div class="rejilla">
+      @for (n of [1, 2, 3, 4]; track n) {
+        <ion-skeleton-text [animated]="true" class="esqueleto"></ion-skeleton-text>
+      }
+    </div>
+  } @else if (error() && !prendas().length) {
+    <app-estado-vacio icono="information-circle-outline" titulo="No se han podido cargar las prendas"
+                      texto="Comprueba que la API está arrancada y tu conexión.">
+      <ion-button fill="outline" (click)="cargar(true)">Reintentar</ion-button>
+    </app-estado-vacio>
+  } @else {
+    <div class="rejilla">
+      @for (prenda of prendasVisibles(); track prenda.id; let i = $index) {
+        <app-tarjeta-prenda class="entrada" [style.--orden]="i % 10" [prenda]="prenda" />
+      } @empty {
+        <app-estado-vacio class="todo-el-ancho" icono="shirt-outline" titulo="Nada por aquí todavía"
+                          texto="Nadie ha publicado prendas de esta categoría.">
+          <ion-button fill="outline" (click)="elegir('Todo')">Ver todas</ion-button>
+        </app-estado-vacio>
+      }
+    </div>
+
+    <ion-infinite-scroll [disabled]="!hayMas()" (ionInfinite)="masPrendas($event)">
+      <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  }
 
   <!-- Botón flotante: volver arriba (solo aparece al bajar) -->
-  @if (verSubir) {
+  @if (verSubir()) {
     <ion-fab slot="fixed" vertical="bottom" horizontal="end">
       <ion-fab-button size="small" (click)="subir()" aria-label="Volver arriba">
         <ion-icon name="arrow-up"></ion-icon>

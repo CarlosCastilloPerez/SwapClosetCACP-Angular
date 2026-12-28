@@ -84,3 +84,6 @@ ion-list { margin: 0; }
   gap: 6px;
   color: var(--ion-color-medium);
 }
+
+.cargando { display: flex; justify-content: center; padding: 64px 0; }
+ion-button[color="danger"] { margin-top: 8px; }

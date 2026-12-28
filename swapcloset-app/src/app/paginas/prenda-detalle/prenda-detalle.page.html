@@ -11,8 +11,8 @@
         <div class="foto">
           <img [src]="foto()" [alt]="p.titulo" />
           <button class="favorita" type="button" (click)="cambiarFavorita()"
-                  [attr.aria-label]="p.favorita ? 'Quitar de favoritas' : 'Añadir a favoritas'">
-            <ion-icon [name]="p.favorita ? 'heart' : 'heart-outline'"></ion-icon>
+                  [attr.aria-label]="favorita() ? 'Quitar de favoritas' : 'Añadir a favoritas'">
+            <ion-icon [name]="favorita() ? 'heart' : 'heart-outline'"></ion-icon>
           </button>
         </div>
 
@@ -21,14 +21,10 @@
           <div class="dueno">
             <app-avatar [perfil]="dueno()" [tamano]="24" />
             <span>{{ nombreDueno() }}</span>
-            @if (dueno(); as d) {
+            @if (p.propietario; as d) {
               <span class="reputacion"><ion-icon name="star"></ion-icon> {{ d.reputacionMedia | number:'1.1-1' }}</span>
             }
           </div>
-
-          @if (p.condiciones) {
-            <p class="condiciones">{{ p.condiciones }}</p>
-          }
 
           <div class="pie">
             <div class="ofertas">
@@ -42,24 +38,35 @@
 
       <p class="titulo-grupo">Detalles</p>
       <ion-list [inset]="true">
-        <ion-item><ion-label>Marca</ion-label><ion-note slot="end">{{ p.marca }}</ion-note></ion-item>
+        <ion-item><ion-label>Marca</ion-label><ion-note slot="end">{{ p.marca || '—' }}</ion-note></ion-item>
         <ion-item><ion-label>Estado</ion-label><ion-note slot="end">{{ textoEstado(p.estado) }}</ion-note></ion-item>
         <ion-item><ion-label>Categoría</ion-label><ion-note slot="end">{{ p.categoriaNombre }}</ion-note></ion-item>
-        <ion-item><ion-label>Ubicación</ion-label><ion-note slot="end">{{ dueno()?.ciudad }}</ion-note></ion-item>
+        <ion-item><ion-label>Ubicación</ion-label><ion-note slot="end">{{ p.propietario?.ciudad || '—' }}</ion-note></ion-item>
         <ion-item><ion-label>Publicada</ion-label><ion-note slot="end">{{ p.fechaPublicacion | date:'d MMM y' }}</ion-note></ion-item>
       </ion-list>
 
       <p class="titulo-grupo">Descripción</p>
-      <p class="descripcion">{{ p.descripcion }}</p>
+      <p class="descripcion">{{ p.descripcion || 'Sin descripción.' }}</p>
 
       @if (esMia()) {
         <p class="aviso"><ion-icon name="information-circle-outline"></ion-icon> Esta prenda es tuya.</p>
-      } @else if (p.disponibilidad) {
+      } @else if (p.disponibilidad && auth.tieneRol('USUARIO')) {
         <ion-button expand="block" [routerLink]="['/app/inicio', p.id, 'solicitar']">Solicitar</ion-button>
-      } @else {
+      } @else if (!p.disponibilidad) {
         <p class="aviso">Ahora mismo no está disponible.</p>
       }
+
+      @if (puedeRetirar()) {
+        <ion-button expand="block" fill="outline" color="danger" (click)="retirar()">Retirar prenda</ion-button>
+      }
     </div>
+  } @else if (cargando()) {
+    <div class="cargando"><ion-spinner name="crescent"></ion-spinner></div>
+  } @else if (error()) {
+    <app-estado-vacio icono="information-circle-outline" titulo="No se ha podido cargar la prenda"
+                      texto="Comprueba que la API está arrancada y tu conexión.">
+      <ion-button fill="outline" (click)="cargar()">Reintentar</ion-button>
+    </app-estado-vacio>
   } @else {
     <app-estado-vacio icono="shirt-outline" titulo="Prenda no encontrada"
                       texto="Puede que su dueño la haya retirado.">

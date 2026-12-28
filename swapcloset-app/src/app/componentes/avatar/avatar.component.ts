@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { Perfil } from '../../modelos/perfil';
+import { Persona } from '../../modelos/perfil';
 
 /**
- * Foto redonda de una persona. Si no tiene foto, muestra sus iniciales
- * sobre un color que depende de su id (siempre el mismo para la misma persona).
+ * Círculo con las iniciales de una persona, sobre un color que depende de su id
+ * (siempre el mismo para la misma persona). La API todavía no guarda fotos de perfil.
  */
 @Component({
   selector: 'app-avatar',
-  changeDetection: ChangeDetectionStrategy.Eager,   // las plantillas usan getters y datos compartidos
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './avatar.component.html',
   styleUrls: ['./avatar.component.scss'],
 })
 export class AvatarComponent {
-  perfil = input<Perfil>();
+  perfil = input<Persona>();
   tamano = input(40);                       // en píxeles
   borde = input(false);                     // aro de color, como en la foto grande del perfil
 
@@ -20,7 +20,7 @@ export class AvatarComponent {
 
   iniciales = computed(() => {
     const p = this.perfil();
-    return p ? (p.nombre.charAt(0) + p.apellido1.charAt(0)).toUpperCase() : '?';
+    return p ? ((p.nombre?.charAt(0) ?? '') + (p.apellido1?.charAt(0) ?? '')).toUpperCase() || '?' : '?';
   });
 
   color = computed(() => this.colores[(this.perfil()?.id ?? 0) % this.colores.length]);

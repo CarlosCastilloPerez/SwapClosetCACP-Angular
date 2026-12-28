@@ -19,7 +19,7 @@
     <ion-tab-button tab="chat">
       <ion-icon [name]="pestanaActiva === 'chat' ? 'chatbubble' : 'chatbubble-outline'"></ion-icon>
       <ion-label>Chat</ion-label>
-      @if (sinLeer > 0) {
+      @if (sinLeer() > 0) {
         <ion-badge color="danger">{{ sinLeer }}</ion-badge>
       }
     </ion-tab-button>

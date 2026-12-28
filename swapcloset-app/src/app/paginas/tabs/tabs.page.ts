@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel, IonBadge } from '@ionic/angular';
-import { MENSAJES } from '../../datos/solicitudes';
-import { MI_PERFIL_ID } from '../../datos/perfiles';
+import { NotificacionService } from '../../servicios/notificacion.service';
 
 @Component({
   selector: 'app-tabs',
@@ -17,8 +16,8 @@ export class TabsPage {
     this.pestanaActiva = evento.tab;
   }
 
-  /** Mensajes sin leer para el globo rojo de la pestaña Chat. */
-  get sinLeer(): number {
-    return MENSAJES.filter(m => m.idReceptor === MI_PERFIL_ID && !m.leido).length;
-  }
+  private notis = inject(NotificacionService);
+
+  /** Mensajes sin leer para el globo rojo de la pestaña Chat (salen de las notificaciones de la API). */
+  sinLeer = this.notis.mensajesSinLeer;
 }

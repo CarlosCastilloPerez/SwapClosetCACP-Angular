@@ -5,6 +5,10 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="recargar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
   <ion-header collapse="condense">
     <ion-toolbar>
       <ion-title size="large">Mensajes</ion-title>
@@ -12,25 +16,34 @@
   </ion-header>
 
   <ion-list lines="full">
-    @for (c of conversaciones; track c.idSolicitud) {
+    @for (c of conversaciones(); track c.idSolicitud) {
       <ion-item [routerLink]="['/app/chat', c.idSolicitud]" [button]="true" [detail]="false">
         <app-avatar slot="start" [perfil]="c.persona" [tamano]="48" />
         <ion-label>
           <h2>{{ c.nombre }}</h2>
-          <p [class.sin-leer]="c.sinLeer">{{ c.ultimoMensaje }}</p>
+          <p [class.sin-leer]="sinLeer(c.idSolicitud)">{{ c.ultimoMensaje }}</p>
         </ion-label>
         <div slot="end" class="lado">
           <ion-note>{{ c.fecha | cuando }}</ion-note>
-          @if (c.sinLeer) {
+          @if (sinLeer(c.idSolicitud)) {
             <span class="punto" aria-label="Sin leer"></span>
           }
         </div>
       </ion-item>
     } @empty {
-      <app-estado-vacio icono="chatbubbles-outline" titulo="Aún no tienes mensajes"
-                        texto="Cuando pidas una prenda o alguien te pida una, la conversación aparecerá aquí.">
-        <ion-button fill="outline" routerLink="/app/inicio" routerDirection="root">Explorar prendas</ion-button>
-      </app-estado-vacio>
+      @if (cargando()) {
+        <div class="cargando"><ion-spinner name="crescent"></ion-spinner></div>
+      } @else if (error()) {
+        <app-estado-vacio icono="information-circle-outline" titulo="No se han podido cargar los mensajes"
+                          texto="Comprueba que la API está arrancada y tu conexión.">
+          <ion-button fill="outline" (click)="cargar()">Reintentar</ion-button>
+        </app-estado-vacio>
+      } @else {
+        <app-estado-vacio icono="chatbubbles-outline" titulo="Aún no tienes mensajes"
+                          texto="Cuando pidas una prenda o alguien te pida una, la conversación aparecerá aquí.">
+          <ion-button fill="outline" routerLink="/app/inicio" routerDirection="root">Explorar prendas</ion-button>
+        </app-estado-vacio>
+      }
     }
   </ion-list>
 </ion-content>

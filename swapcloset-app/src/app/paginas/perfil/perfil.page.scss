@@ -80,3 +80,5 @@
 ion-item ion-icon[slot="start"] { color: var(--ion-color-medium); margin-inline-end: 14px; }
 .salir ion-label { text-align: center; }
 .ultima { margin-bottom: 32px; }
+
+.cargando { display: flex; justify-content: center; padding: 96px 0; }

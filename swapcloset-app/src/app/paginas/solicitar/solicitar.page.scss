@@ -79,3 +79,5 @@ ion-datetime-button::part(native) {
 .error { margin: -6px 2px 12px; font-size: 13px; color: var(--ion-color-danger); }
 
 ion-button { margin-top: 8px; }
+
+.cargando { display: flex; justify-content: center; padding: 64px 0; }

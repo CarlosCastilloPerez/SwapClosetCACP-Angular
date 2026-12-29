@@ -38,7 +38,7 @@
           <!-- ── INTERCAMBIO: elige qué prenda tuya ofreces ── -->
           <p class="titulo-grupo">¿Qué prenda ofreces a cambio?</p>
           <div class="mis-prendas">
-            @for (mia of misPrendas; track mia.id) {
+            @for (mia of misPrendas(); track mia.id) {
               <button type="button" class="opcion" [class.elegida]="prendaOfrecidaId === mia.id"
                       (click)="prendaOfrecidaId = mia.id" [attr.aria-pressed]="prendaOfrecidaId === mia.id">
                 <img [src]="fotoDe(mia)" [alt]="mia.titulo" />
@@ -59,12 +59,6 @@
 
         @case ('PRESTAMO') {
           <!-- ── PRÉSTAMO: quién y cuándo ── -->
-          <div class="campo">
-            <label for="sol-nombre">Nombre del solicitante</label>
-            <ion-input id="sol-nombre" aria-label="Nombre del solicitante" mode="md" fill="outline" placeholder="Ej: Pepe Vallejo"
-                       [(ngModel)]="nombreSolicitante"></ion-input>
-          </div>
-
           <div class="dos-columnas">
             <div class="campo">
               <span class="etiqueta">Fecha inicio</span>
@@ -87,7 +81,9 @@
                       placeholder="Información como la ubicación para la entrega…" [(ngModel)]="mensaje"></ion-textarea>
       </div>
 
-      <ion-button expand="block" [disabled]="!puedeEnviar" (click)="solicitar()">Solicitar</ion-button>
+      <ion-button expand="block" [disabled]="!puedeEnviar" (click)="solicitar()">
+        {{ enviando() ? 'Enviando…' : 'Solicitar' }}
+      </ion-button>
     </div>
 
     <!-- Calendarios (fuera del @switch para que existan siempre) -->
@@ -105,6 +101,8 @@
         </ion-datetime>
       </ng-template>
     </ion-modal>
+  } @else if (cargando()) {
+    <div class="cargando"><ion-spinner name="crescent"></ion-spinner></div>
   } @else {
     <app-estado-vacio icono="shirt-outline" titulo="Prenda no encontrada">
       <ion-button fill="outline" routerLink="/app/inicio" routerDirection="root">Volver al inicio</ion-button>
